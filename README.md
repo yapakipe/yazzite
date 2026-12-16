@@ -7,15 +7,13 @@ This is based on the ublue-os image template found at [https://github.com/ublue-
 # Purpose of this image
 
 This image is meant to be bazzite plus:
-- gparted
-- blivet-gui
+- gparted, blivet-gui
 - Docker
 - android-file-transfer
-- clamav
-- clamav-freshclam
+- clamav, clamav-freshclam
 - toolbox (which was removed in bazzite 45)
 - VLC package (replacing flatpak) and dependencies needed to play DVDs and Blu-ray discs (binaries only, no keys)
-- htop
+- htop, btop
 
 That's it for now.
 
