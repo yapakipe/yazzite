@@ -1,5 +1,3 @@
-This is the original readme from the template at https://github.com/ublue-os/image-template
-
 # image-template
 
 This repository is meant to be a template for building your own custom [bootc](https://github.com/bootc-dev/bootc) image. This template is the recommended way to make customizations to any image published by the Universal Blue Project.
@@ -90,7 +88,8 @@ For a base image, you can choose any of the Universal Blue images or start from 
 - Bazzite: `ghcr.io/ublue-os/bazzite:stable`
 - Aurora: `ghcr.io/ublue-os/aurora:stable`
 - Bluefin: `ghcr.io/ublue-os/bluefin:stable`
-- Universal Blue Base: `ghcr.io/ublue-os/base-main:latest`
+- Universal Blue Silverblue: `ghcr.io/ublue-os/silverblue-main:latest`
+- Universal Blue Kinoite: `ghcr.io/ublue-os/kinoite-main:latest`
 - Fedora: `quay.io/fedora/fedora-bootc:44`
 
 You can find more Universal Blue images on the [packages page](https://github.com/orgs/ublue-os/packages).
@@ -251,25 +250,25 @@ Arguments:
 We can flatten the layers of container images to make sure there isn't a single huge layer when your image gets published.
 This does not make your image faster to download, just provides better resumability.
 
-#### `just ostree-rechunk`
+#### `just rechunk`
+Rechunks the existing Image with [chunkah](https://github.com/coreos/chunkah).
+
+```bash
+just rechunk $target_image $tag
+```
+
+#### `just ostree-rechunk` (legacy)
 Rechunks the existing Image with [rpm-ostree](https://coreos.github.io/rpm-ostree/build-chunked-oci/)
 
 ```bash
 just ostree-rechunk $target_image $tag
 ```
 
-#### `just rechunk`
-Rechunks the existing Image with [chunkah](https://github.com/coreos/chunkah), this is probably gonna be the default here at some point, try it out, it's cool.
-
-```bash
-just rechunk $target_image $tag
-```
-
 ### Switching to the locally built image for testing
 
 The image has to be in the containers-storage owned by root, to be able to rebase to it, see the `_rootful_load_image` recipe.
 
-`sudo just build` and `sudo just ostree-rechunk` builds directly as root and allows you to skip the transfer to the root containers-storage.
+`sudo just build` and `sudo just rechunk` builds directly as root and allows you to skip the transfer to the root containers-storage.
 
 You can rebase to all the images that are in your containers-storage:
 
