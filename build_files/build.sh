@@ -3,6 +3,12 @@
 set -ouex pipefail
 
 #
+# Copy the contents of system_files/ of the git repo to /
+#
+
+cp -avf "/ctx/system_files"/. /
+
+#
 ### Get and display version
 #
 
@@ -136,12 +142,6 @@ install_vlc_packages() {
 #     local fedora_packages=("clevis" "clevis-luks" "clevis-dracut" "clevis-udisks2" "clevis-systemd" "clevis-pin-tpm1" "trousers")
 #     install_packages "fedora" fedora_packages
 # }
-
-#
-# Copy the contents of system_files/ of the git repo to /
-#
-
-cp -avf "/ctx/system_files"/. /
 
 #
 # Setup repos
